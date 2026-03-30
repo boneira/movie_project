@@ -1,0 +1,83 @@
+:root{
+    --bgColor: #676767;
+}
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+
+body{
+    height: 100vh;
+    scroll-behavior: smooth;
+}
+
+nav{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background: #252525;
+    height: 50px;
+}
+
+ul{
+    display: flex;
+    gap: 30px;
+    list-style-type: none;
+    margin-right: 30px;
+}
+
+li a{
+    text-decoration: none;
+    color: #fff;
+    height: 30px;
+    width: auto;
+    background: rgb(92, 0, 106);
+    padding: 10px;
+    border-radius: 10px;
+}
+main{
+    width: 80%;
+    margin: 0 auto;
+    }
+
+.movies{
+    background: #fff;
+    width: 90%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(150px, auto));
+    grid-template-rows: auto;
+    gap: 20px;
+}
+
+
+
+
+.movie-cards{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    border-radius: 10px;
+    
+}
+
+.main-title{
+    text-align: center;
+}
+
+.image-movie{
+    background: red;
+    height: 125px;
+    width: 200px;
+
+}
+.comment{
+    height: 75px;
+    width: 200px;
+    background: blue;
+}

@@ -3,7 +3,7 @@ const mongoose = require('mongoose')
 const SchemaModel = mongoose.Schema({
     name: {type: String, require: true},
     rating: {type: Number, require: true},
-    comment: {type: String, require: false, default: ''}
+    review: {type: String, require: false, default: ''}
 })
 
 const IndexModel = mongoose.model('movies', SchemaModel)
@@ -35,7 +35,7 @@ class Index {
         this.body = {
             name: this.name,
             rating: this.rating,
-            comment: this.comment
+            review: this.review
         }
     }
 }

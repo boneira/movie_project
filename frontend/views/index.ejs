@@ -19,6 +19,16 @@
         <div class="movie-cards"><div class="image-movie"></div><span class="comment"> dsadas</span></div>
         <div class="movie-cards"><div class="image-movie"></div><span class="comment"> dsadas</span></div>
     </section>
+
+    <section class="add-movies">
+        <form action="/movies/add" method="POST">
+        <input type="hidden" name="_csrf" value=<%= csrfToken %>>
+        <label for="name">Name of the movie<input type="text" name="name" id="name"></label>
+        <label for="number">Rating<input type="number" name="rating" max="5" id="rating"></label>
+        <label for="review">Review<input type="text" name="review"  id="review"></label>
+        
+    </form>
+    </section>
     </main>
 </body>
 </html>

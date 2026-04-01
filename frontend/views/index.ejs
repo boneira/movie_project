@@ -9,6 +9,21 @@
         </ul>
     </nav>
 
+    <% if (errors.lenght > 0) {%>
+    <div class="error-message">
+        <% errors.forEach(error => { %>
+            <%= error %><br>   
+        <% }) %>
+    </div>
+    <%  } %>
+
+    <% if (success.lenght > 0) {%>
+        <div class="success-message">
+            <% success.forEach(error => { %>
+                <%= error %><br>   
+            <% }) %>
+        </div>
+        <%  } %>
     <h1 class="main-title">Movie project</h1>
     <main>
         <section class="movies">
@@ -26,7 +41,7 @@
         <label for="name">Name of the movie<input type="text" name="name" id="name"></label>
         <label for="number">Rating<input type="number" name="rating" max="5" id="rating"></label>
         <label for="review">Review<input type="text" name="review"  id="review"></label>
-        
+        <button type="submit">Enter</button>
     </form>
     </section>
     </main>

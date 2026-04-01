@@ -1,9 +1,26 @@
 const Index = require('../models/indexModel')
 
+
 exports.index = (req, res) => {
     return res.render('index')
 }
 
-exports.add = (req, res) => {
-    return 'hello'
+exports.add = async function(req, res){
+    const index = new Index(req.body)
+    await index.createReview()
+
+    if(index.errors.length > 0){
+        req.flash('errors', login.errors)
+        req.session.save(function(){
+            return res.redirect('/')
+      })
+      return
+    }
+
+    req.flash('success', 'You just posted your review!')
+    req.session.save(()=>{
+        res.redirect('/')
+        return
+    })
+
 }

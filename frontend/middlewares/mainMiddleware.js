@@ -8,11 +8,11 @@ exports.globalMiddleware = (req, res, next) => {
 
 
 
-exports.checkCsrfError = (req, res, next, err) => {
-    if(err){
+exports.checkCsrfError = (err, req, res, next) => {
+    if (err && err.code === 'EBADCSRFTOKEN') {
         return res.render('error404')
     }
-    next()
+    return next(err)
 }
 
 exports.csrfMiddleware = (req, res, next) =>{

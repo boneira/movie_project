@@ -15,15 +15,25 @@ class Index {
         this.user = null
     }
 
+    async createReview(){
+        if(this.errors.length > 0) return
+        this.typeValidator()
+        if(this.errors.length > 0) return
+        
+        this.body = await IndexModel.create(this.body)
+
+    }
+
     async typeValidator(){
         this.cleanUp()
         if(this.body.name.length < 1) this.errors.push('Digite um nome válido')
         if(typeof this.body.rating !== 'number') this.errors.push('O rating precisa ser em dígitos')
         if(this.body.rating > 5 || this.body.rating < 0) this.errors.push('O rating precisa ser entre 0 e 5')
     
-        this.body = await IndexModel.create(this.body)
 
         }
+
+    
 
     cleanUp(){
         for(value in this.body){

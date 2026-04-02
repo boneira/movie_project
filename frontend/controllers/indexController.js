@@ -10,7 +10,7 @@ exports.add = async function(req, res){
     await index.createReview()
 
     if(index.errors.length > 0){
-        req.flash('errors', login.errors)
+        req.flash('errors', index.errors)
         req.session.save(function(){
             return res.redirect('/')
       })

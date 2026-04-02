@@ -1,9 +1,9 @@
 const mongoose = require('mongoose')
 
 const SchemaModel = mongoose.Schema({
-    name: {type: String, require: true},
-    rating: {type: Number, require: true},
-    review: {type: String, require: false, default: ''}
+    name: { type: String, required: true },
+    rating: { type: Number, required: true },
+    review: { type: String, required: false, default: '' }
 })
 
 const IndexModel = mongoose.model('movies', SchemaModel)
@@ -17,18 +17,28 @@ class Index {
 
     async createReview(){
         if(this.errors.length > 0) return
-        this.typeValidator()
+        await this.typeValidator()
         if(this.errors.length > 0) return
-        
-        this.body = await IndexModel.create(this.body)
 
+        try {
+            
+            this.body = await IndexModel.create(this.body)
+        } catch (e) {
+            this.errors.push(e.message || 'Erro ao salvar no banco de dados.')
+        }
     }
 
     async typeValidator(){
+
         this.cleanUp()
-        if(this.body.name.length < 1) this.errors.push('Digite um nome válido')
-        if(typeof this.body.rating !== 'number') this.errors.push('O rating precisa ser em dígitos')
-        if(this.body.rating > 5 || this.body.rating < 0) this.errors.push('O rating precisa ser entre 0 e 5')
+
+        const rating = Number(this.body.rating)
+
+        if(this.body.name.length === 0) this.errors.push('Digite um nome válido')
+
+        if(Number.isNaN(rating)) this.errors.push('O rating precisa ser em dígitos')
+        if(rating > 5 || rating < 0) this.errors.push('O rating precisa ser entre 0 e 5')
+        if(this.errors.length === 0) this.body.rating = rating
     
 
         }
@@ -36,17 +46,19 @@ class Index {
     
 
     cleanUp(){
-        for(value in this.body){
-            if(typeof this.body[value] !== 'string'){
-                this.body[value] = ''
-            }
+        
+        for (const key in this.body){ 
+        // Para cada parametro no body
+        if (typeof this.body[key] !== 'string'){
+          this.body[key] = ''
         }
-
-        this.body = {
-            name: this.name,
-            rating: this.rating,
-            review: this.review
-        }
+        // Se o tipo for diferente de string, coloque uma string vazia nesse parametro
+      } 
+      this.body = {
+        name: this.body.name,
+        rating: this.body.rating,
+        review: this.body.review
+      }
     }
 }
 

@@ -44,11 +44,9 @@ const sessionOptions = session({
 app.use(sessionOptions)
 app.use(flash())
 app.use(helmet())
-app.use(csrf())
-
-
-app.use(express.urlencoded({extended: true}))
+app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
+app.use(csrf())
 app.use(express.static(path.resolve(__dirname, 'public', 'assets')))
 
 

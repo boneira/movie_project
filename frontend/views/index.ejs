@@ -2,10 +2,17 @@
 
     <nav>
         <ul>
+            <form action="add/search" method="POST">
+            <input type="search" name="search" id="search">
+        </form>
             <li><a href="/">Home</a></li>
             <li><a href="">All reviews</a></li>
             <li><a href="">Profile</a></li>
-            
+            <% if(user) {%>
+                <li><a href="/logout">Sair</a></li>
+                <% } else { %>
+                <li><a href="/login">Entrar</a></li>
+                <% } %> 
         </ul>
     </nav>
 
@@ -27,12 +34,20 @@
     <h1 class="main-title">Movie project</h1>
     <main>
         <section class="movies">
-        <div class="movie-cards"><div class="image-movie"></div><span class="comment"> dsadas</span></div>
-        <div class="movie-cards"><div class="image-movie"></div><span class="comment"> dsadas</span></div>
-        <div class="movie-cards"><div class="image-movie"></div><span class="comment"> dsadas</span></div>
-        <div class="movie-cards"><div class="image-movie"></div><span class="comment"> dsadas</span></div>
-        <div class="movie-cards"><div class="image-movie"></div><span class="comment"> dsadas</span></div>
-        <div class="movie-cards"><div class="image-movie"></div><span class="comment"> dsadas</span></div>
+            <% movies.forEach(movie => { %>
+
+            
+        <div class="movie-cards"><div class="image-movie"></div>
+        <div class="comment-movie">
+        <span class="name"><%= movie.name %></span>
+        <span class="rating"><%= movie.rating %></span>
+        <span class="review"><%= movie.review %></span>
+        <%}) %>
+    </div>
+    </div>
+
+
+        
     </section>
 
     <section class="add-movies">
@@ -43,6 +58,7 @@
         <label for="review">Review<input type="text" name="review"  id="review"></label>
         <button type="submit">Enter</button>
     </form>
+    <button id="less2" name="less2" href="/less2">less 2</button>
     </section>
     </main>
 </body>

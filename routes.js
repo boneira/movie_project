@@ -7,5 +7,6 @@ const { loginRequired } = require('./frontend/middlewares/mainMiddleware')
 
 routes.get('/', indexControlller.index)
 routes.post('/movies/add', indexControlller.add)
+routes.get('/less2', indexControlller.add)
 
 module.exports = routes

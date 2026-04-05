@@ -1,8 +1,10 @@
 const Index = require('../models/indexModel')
 
 
-exports.index = (req, res) => {
-    return res.render('index')
+exports.index = async function(req, res) {
+    const index = new Index(req.body)
+    const movies = await index.findMovies()
+    res.render('index', { movies })
 }
 
 exports.add = async function(req, res){

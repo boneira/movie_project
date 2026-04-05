@@ -15,6 +15,11 @@ class Index {
         this.user = null
     }
 
+    async findMovies(){
+        const movies = await IndexModel.find()
+        return movies
+    }
+
     async createReview(){
         if(this.errors.length > 0) return
         await this.typeValidator()
@@ -39,10 +44,15 @@ class Index {
         if(Number.isNaN(rating)) this.errors.push('O rating precisa ser em dígitos')
         if(rating > 5 || rating < 0) this.errors.push('O rating precisa ser entre 0 e 5')
         if(this.errors.length === 0) this.body.rating = rating
-    
-
+        
+        
+        
         }
 
+        async less2(){
+            const less2 = await IndexModel.find({rating: {$lte: 2}})
+            return less2
+        }
     
 
     cleanUp(){

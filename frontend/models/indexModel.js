@@ -6,6 +6,9 @@ const SchemaModel = mongoose.Schema({
     review: { type: String, required: false, default: '' }
 })
 
+SchemaModel.index({ name: 'text', rating: 'number', review: 'text' });
+
+
 const IndexModel = mongoose.model('movies', SchemaModel)
 
 class Index {
@@ -14,6 +17,12 @@ class Index {
         this.body = body
         this.user = null
     }
+
+    /*async findMoviesByName(movieName){
+        const movie = await IndexModel.find({name: {$regex: q, $options: 'i'}})
+
+        return movie
+    }*/
 
     async findMovies(){
         const movies = await IndexModel.find()

@@ -27,6 +27,7 @@
     "webpack-dev-server": "^5.2.3"
   },
   "dependencies": {
+    "axios": "^1.14.0",
     "connect-flash": "^0.1.1",
     "connect-mongo": "^6.0.0",
     "csrf": "^3.1.0",

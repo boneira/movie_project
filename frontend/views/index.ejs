@@ -2,9 +2,9 @@
 
     <nav>
         <ul>
-            <form action="add/search" method="POST">
             <input type="search" name="search" id="search">
-        </form>
+            <button id="search-btn" onclick="search(document.getElementById('search').value.trim())">Search</button>
+  
             <li><a href="/">Home</a></li>
             <li><a href="">All reviews</a></li>
             <li><a href="">Profile</a></li>
@@ -37,19 +37,14 @@
             <% movies.forEach(movie => { %>
 
             
-        <div class="movie-cards"><div class="image-movie"></div>
-        <div class="comment-movie">
-        <span class="name"><%= movie.name %></span>
-        <span class="rating"><%= movie.rating %></span>
-        <span class="review"><%= movie.review %></span>
-        <%}) %>
-    </div>
-    </div>
-
-
+                <div class="movie-cards"><div class="image-movie"></div>
+                <div class="comment-movie">
+                <span class="name"><%= movie.name %></span>
+                <span class="rating"><%= movie.rating %></span>
+                <span class="review"><%= movie.review %></span>
+                <%}) %>
+        </section>
         
-    </section>
-
     <section class="add-movies">
         <form action="/movies/add" method="POST">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
@@ -61,5 +56,7 @@
     <button id="less2" name="less2" href="/less2">less 2</button>
     </section>
     </main>
+    <script src="/js/axios.min.js"></script>
+    <script src="/js/search.js"></script>
 </body>
 </html>

@@ -46,7 +46,7 @@
         </section>
         
     <section class="add-movies">
-        <form action="/movies/add" method="POST">
+        <form action="/movies/add" method="POST" id="form-movies">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <label for="name">Name of the movie<input type="text" name="name" id="name"></label>
         <label for="number">Rating<input type="number" name="rating" max="5" id="rating"></label>
@@ -57,6 +57,7 @@
     </section>
     </main>
     <script src="/js/axios.min.js"></script>
+    <script src="/js/less2.js"></script>
     <script src="/js/search.js"></script>
 </body>
 </html>

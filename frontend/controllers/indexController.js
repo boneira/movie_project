@@ -26,3 +26,7 @@ exports.add = async function(req, res){
     })
 
 }
+
+exports.less2 = async (req, res) => {
+    
+}

@@ -81,3 +81,29 @@ main{
     width: 200px;
     background: blue;
 } */
+
+#form-movies{
+    background: rgb(163, 163, 255);
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* INPUTS */
+
+.add-movies input{
+    height: 28px;
+    padding: 8px;
+    outline: none;
+    width: 100%;
+    border-radius: 10px;
+    border: none;
+    
+}
+
+label{
+    
+    text-align: center;
+}

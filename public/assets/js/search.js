@@ -5,10 +5,11 @@ let timeout = null
 
 if (searchBar && movies) {
     searchBar.addEventListener('input', () => {
+        // Debouncing
         clearTimeout(timeout)
         timeout = setTimeout(() => {
             const text = searchBar.value.trim()
-            search(text)
+            search(text) // a cada 300ms faz a busca com o texto no banco de dados
         }, 300)
     })
 } else {
@@ -17,8 +18,8 @@ if (searchBar && movies) {
 
 async function search(text) {
     try {
-        const { data } = await axios.get('/search', { params: { name: text } })
-        renderize(data)
+        const response = await axios.get('/search', { params: { name: text } })
+        renderize(response.data)
     } catch (e) {
         console.error(e)
         movies.innerHTML = '<p>Erro ao buscar. Tente de novo.</p>'

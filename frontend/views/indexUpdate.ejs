@@ -1,0 +1,54 @@
+<%- include('includes/head') %>
+
+    <nav>
+        <ul>
+            <input type="search" name="search" id="search">
+            <button id="search-btn" onclick="search(document.getElementById('search').value.trim())">Search</button>
+  
+            <li><a href="/">Home</a></li>
+            <li><a href="">All reviews</a></li>
+            <li><a href="">Profile</a></li>
+            <% if(user) {%>
+                <li><a href="/logout">Sair</a></li>
+                <% } else { %>
+                <li><a href="/login">Entrar</a></li>
+                <% } %> 
+        </ul>
+    </nav>
+
+    <% if (errors.length > 0) {%>
+    <div class="error-message">
+        <% errors.forEach(error => { %>
+            <%= error %><br>   
+        <% }) %>
+    </div>
+    <%  } %>
+
+    <% if (success.length > 0) {%>
+        <div class="success-message">
+            <% success.forEach(error => { %>
+                <%= error %><br>   
+            <% }) %>
+        </div>
+        <%  } %>
+    <h1 class="main-title">Movie project</h1>
+    <main>
+        
+        
+    <section class="add-movies">
+        <form action="/update/<%= movieUpdate._id %>" method="POST" id="form-movies">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label for="name">Name of the movie<input value="<%= movieUpdate.name %>" type="text" name="name" id="name"></label>
+        <label for="number">Rating<input value="<%= movieUpdate.rating %>" type="number" name="rating" max="5" id="rating"></label>
+        <label for="review">Review<input value="<%= movieUpdate.review %>" type="text" name="review"  id="review"></label>
+        <button type="submit">Update</button>
+    </form>
+    <button id="less2" name="less2" href="/less2">less 2</button>
+    </section>
+    </main>
+    <script src="/js/less.js"></script>
+
+    <script src="/js/search.js"></script>
+</body>
+
+</html>

@@ -24,6 +24,21 @@ class Index {
         return movie
     }*/
 
+    async deleteMovie(id){
+        const movie = await IndexModel.findByIdAndDelete({_id: id})
+        return movie}
+
+    async updateMovie(id){
+        this.cleanUp()
+        if(this.errors.length > 0) return
+        this.body = await IndexModel.findByIdAndUpdate(id, this.body, {new: true}) 
+    }
+
+    async findMovie(id){
+        const movie = await IndexModel.findOne({_id: id})
+        return movie
+    }
+
     async findMovies(){
         const movies = await IndexModel.find()
         return movies
@@ -34,8 +49,14 @@ class Index {
         await this.typeValidator()
         if(this.errors.length > 0) return
 
+        const nameTrim = this.body.name.trim()
+        const findName = await IndexModel.findOne({name: nameTrim})
+        if (findName){
+            this.errors.push('This movie review already exists!')
+            return
+        } 
+
         try {
-            
             this.body = await IndexModel.create(this.body)
         } catch (e) {
             this.errors.push(e.message || 'Erro ao salvar no banco de dados.')

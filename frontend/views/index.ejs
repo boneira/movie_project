@@ -35,29 +35,32 @@
     <main>
         <section class="movies">
             <% movies.forEach(movie => { %>
-
-            
                 <div class="movie-cards"><div class="image-movie"></div>
                 <div class="comment-movie">
-                <span class="name"><%= movie.name %></span>
-                <span class="rating"><%= movie.rating %></span>
-                <span class="review"><%= movie.review %></span>
-                <%}) %>
+                    <span class="name"><%= movie.name %></span>
+                    <span class="rating"><%= movie.rating %></span>
+                    <span class="review"><%= movie.review %></span>
+                    <span class="delete-movie"><a href="/delete/<%= movie._id %>" aria-label="Apagar filme"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg></a></span>
+                    <a href="/update/index/<%= movie._id %>">Edit</a>
+                </div>
+                </div>
+            <% }) %>
         </section>
         
     <section class="add-movies">
         <form action="/movies/add" method="POST" id="form-movies">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <label for="name">Name of the movie<input type="text" name="name" id="name"></label>
-        <label for="number">Rating<input type="number" name="rating" max="5" id="rating"></label>
+        <label for="number">Rating<input  type="number" name="rating" max="5" id="rating"></label>
         <label for="review">Review<input type="text" name="review"  id="review"></label>
         <button type="submit">Enter</button>
     </form>
     <button id="less2" name="less2" href="/less2">less 2</button>
     </section>
     </main>
-    <script src="/js/axios.min.js"></script>
-    <script src="/js/less2.js"></script>
+    <script src="/js/less.js"></script>
+
     <script src="/js/search.js"></script>
 </body>
+
 </html>

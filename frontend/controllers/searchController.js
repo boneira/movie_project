@@ -9,6 +9,7 @@ exports.search = async (req, res) => {
     const name = (req.query.name || '').trim() // Pega o name da requisição e 
 
     try {
+        
         const Movie = mongoose.model('movies')
         let resultados
         if (!name) {

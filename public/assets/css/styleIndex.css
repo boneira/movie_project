@@ -63,7 +63,7 @@ main{
     align-items: center;
     flex-direction: column;
     border-radius: 10px;
-    
+    max-width: 300px;
 }
 
 .main-title{
@@ -107,3 +107,20 @@ label{
     
     text-align: center;
 }
+
+/* Messages */
+
+.success-message, .error-message{
+    text-align: center;
+    padding: 20px;
+    color: #fff;
+}
+
+.success-message{
+    background: rgb(86, 255, 86);
+}
+
+.error-message{
+    background: rgb(255, 86, 86);
+}
+

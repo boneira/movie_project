@@ -5,25 +5,32 @@ let timeout = null
 
 if (searchBar && movies) {
     searchBar.addEventListener('input', () => {
-        // Debouncing
         clearTimeout(timeout)
         timeout = setTimeout(() => {
             const text = searchBar.value.trim()
-            search(text) // a cada 300ms faz a busca com o texto no banco de dados
+            runSearch(text)
         }, 300)
     })
-} else {
-    console.warn('search: #search ou .movies não encontrado no DOM')
 }
 
-async function search(text) {
+async function runSearch(text) {
     try {
-        const response = await axios.get('/search', { params: { name: text } })
-        renderize(response.data)
+        const params = new URLSearchParams()
+        if (text) params.set('name', text)
+        const qs = params.toString()
+        const response = await fetch(qs ? `/search?${qs}` : '/search')
+        if (!response.ok) throw new Error(String(response.status))
+        const data = await response.json()
+        renderize(data)
     } catch (e) {
         console.error(e)
         movies.innerHTML = '<p>Erro ao buscar. Tente de novo.</p>'
     }
+}
+
+/** Usado pelo botão Search no HTML (onclick). */
+async function search(text) {
+    return runSearch(typeof text === 'string' ? text : '')
 }
 
 function renderize(value) {
@@ -44,7 +51,9 @@ function renderize(value) {
             <span class="name">${movie.name}</span>
             <span class="rating">${movie.rating}</span>
             <span class="review">${movie.review || ''}</span>
-        </div>
+            <span class="delete-movie"><a href="/delete/${encodeURIComponent(movie._id)}" aria-label="Apagar filme"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg></a></span>
+            <a href="/update">Edit</a>
+            </div>
         </div>`
         )
         .join('')

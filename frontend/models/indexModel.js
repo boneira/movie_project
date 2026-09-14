@@ -63,6 +63,8 @@ class Index {
         }
     }
 
+    
+
     async typeValidator(){
 
         this.cleanUp()
@@ -100,6 +102,7 @@ class Index {
         review: this.body.review
       }
     }
+    
 }
 
 module.exports = Index

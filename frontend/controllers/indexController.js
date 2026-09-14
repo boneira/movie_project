@@ -41,7 +41,6 @@ exports.updateIndex = async (req, res) => {
     try{
         
         const index = new Index(req.body)
-        const movies = await index.findMovies()
         const movieUpdate = await index.findMovie(req.params.id)
         res.render('indexUpdate', { movieUpdate })
     } catch(e){

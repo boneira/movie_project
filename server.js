@@ -41,13 +41,14 @@ const sessionOptions = session({
 
 })
 
+app.use(express.urlencoded({ extended: true }))
+app.use(express.json())
 app.use(sessionOptions)
 app.use(flash())
 app.use(helmet())
-app.use(express.urlencoded({ extended: true }))
-app.use(express.json())
 app.use(csrf())
 app.use(express.static(path.resolve(__dirname, 'public', 'assets')))
+
 
 
 app.use(globalMiddleware)
@@ -60,3 +61,4 @@ app.on('Pronto', ()=>{
         console.log('http://localhost:3000')
     })
 })
+

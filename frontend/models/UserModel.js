@@ -26,6 +26,7 @@ class User {
 
     async findUser(){
         const user = UserModel.find()
+        return user
     }
 
     cleanUp(){

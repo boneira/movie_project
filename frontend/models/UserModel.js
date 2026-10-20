@@ -29,6 +29,9 @@ class User {
         return user
     }
 
+
+    
+
     cleanUp(){
         for(const key in this.body){
             if(typeof this.body[key] !== 'string'){

@@ -68,3 +68,4 @@ console.log(dir)
 
 const data = 'console.log("hello world")'
 fs.writeFile(dir, data, {flag: 'w'})
+

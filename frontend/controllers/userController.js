@@ -10,6 +10,9 @@ exports.login = async (req, res) => {
     res.render('login')
 }
 
-exports.userController = (req, res) =>{
+exports.showUsers = async (req, res) => {
+    const user = new User({})
+    const userValue = await user.findUser()
+
     
 }

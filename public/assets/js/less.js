@@ -5,7 +5,6 @@ if (btnLess2 && moviesLess) {
     btnLess2.addEventListener('click', async () => {
         try {
             const response = await fetch('/less2')
-            if (!response.ok) throw new Error(String(response.status))
             const data = await response.json()
             renderize(data)
         } catch (e) {

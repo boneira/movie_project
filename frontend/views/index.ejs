@@ -26,8 +26,8 @@
 
     <% if (success.length > 0) {%>
         <div class="success-message">
-            <% success.forEach(error => { %>
-                <%= error %><br>   
+            <% success.forEach(success => { %>
+                <%= success %><br>   
             <% }) %>
         </div>
         <%  } %>
@@ -55,7 +55,9 @@
         <label for="review">Review<input type="text" name="review"  id="review"></label>
         <button type="submit">Enter</button>
     </form>
+
     <button id="less2" name="less2" href="/less2">less 2</button>
+    <button id="show" name="show" href="/show">show</button>
     </section>
     </main>
     <script src="/js/less.js"></script>

@@ -13,6 +13,6 @@ exports.login = async (req, res) => {
 exports.showUsers = async (req, res) => {
     const user = new User({})
     const userValue = await user.findUser()
-
+    res.render('dashboardAdmin', { userValue })
     
 }

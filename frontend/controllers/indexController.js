@@ -2,7 +2,7 @@ const Index = require('../models/indexModel')
 
 
 exports.index = async function(req, res) {
-    const index = new Index(req.body)
+    const index = new Index(req.body) // Instanciando o modelo e mandando o body para ele
     const movies = await index.findMovies()
     res.render('index', { movies })
 }
